@@ -131,12 +131,14 @@ export async function GET(request: NextRequest) {
     // -------------------------------------------------
 
     if (category && category !== "semua") {
-      where.product_categories = {
-        name: {
-          equals: category,
-          mode: "insensitive",
-        },
-      };
+      if (!/^\d+$/.test(category)) {
+        return NextResponse.json(
+          { message: "ID kategori tidak valid" },
+          { status: 400 }
+        );
+      }
+
+      where.category_id = BigInt(category);
     }
 
     // -------------------------------------------------
