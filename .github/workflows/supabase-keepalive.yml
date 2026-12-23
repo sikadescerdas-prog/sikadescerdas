@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Query Supabase Database
+      - name: Check Supabase Database
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
@@ -20,12 +20,12 @@ jobs:
             "$SUPABASE_URL/rest/v1/product_categories?select=id&limit=1" \
             -H "apikey: $SUPABASE_ANON_KEY")
 
-          echo "HTTP Status: $response"
+          echo "Supabase HTTP Status: $response"
 
           if [ "$response" -ne 200 ]; then
-            echo "Database query failed!"
+            echo "Supabase database check failed!"
             cat response.json
             exit 1
           fi
 
-          echo "Database query successful."
+          echo "Supabase database is responding."
